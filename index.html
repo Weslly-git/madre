@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz 24 de Diciembre Mamá</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #ff9acb, #ff4f9a);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+}
+
+#container {
+    position: absolute;
+    width: 100%;
+    top: 6%;
+    z-index: 2;
+}
+
+/* TITULO */
+#title {
+    font-size: 60px;
+    font-weight: bold;
+    color: #fff0f6;
+    text-shadow:
+        0 0 10px #ff4fa3,
+        0 0 20px #ff2f92,
+        0 0 40px #ff1f7a,
+        0 0 80px white;
+}
+
+/* TEXTO */
+#text {
+    margin-top: 20px;
+    font-size: 24px;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    color: #fff7fb;
+    text-shadow:
+        0 0 5px #ff6ab7,
+        0 0 15px #ff4fa3,
+        0 0 30px #ff2f92;
+}
+
+/* BOTON MUSICA */
+#musicBtn {
+    position: fixed;
+    right: 15px;
+    top: 20px;
+    padding: 12px 22px;
+    font-size: 16px;
+    background: linear-gradient(45deg,#ff5fa2,#ff1f7a);
+    border: none;
+    border-radius: 40px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4fa3;
+    z-index: 10;
+}
+
+/* FOTO */
+#photo {
+    margin-top: 20px;
+}
+
+#photo img {
+    width: 180px;
+    max-width: 75%;
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.8);
+}
+
+/* FUEGOS */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1s linear forwards;
+}
+
+@keyframes explode {
+    from { transform: translate(0,0) scale(1); opacity: 1; }
+    to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="Music/WhatsApp Video 2025-12-24 at 2.27.03 PM.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="playMusic()">🎵 Música</button>
+
+<div id="container">
+    <div id="title"></div>
+    <div id="text"></div>
+
+    <div id="photo">
+        <img src="Img/WhatsApp Image 2025-12-24 at 1.55.36 PM.jpeg">
+    </div>
+</div>
+
+<script>
+const titleText = "Feliz 24 de Diciembre Madre";
+const bodyText = "Te quiero madre, Felicidades por ser la mejor madre de mi vida, se le agradece por todas las cosas bonitas que ha hecho por mí, la quiero mucho, para mí usted es la mejor compañía que puedo tener. Que Dios la bendiga y le dé vida para que siempre esté conmigo, felicidades madre mía, la amo tanto, que siempre ande con salud, la madre más bella es usted, siempre una madre para mí y la quiero tanto, siempre ha sido un ejemplo a seguir para mí.";
+
+let t = 0;
+let b = 0;
+
+function writeTitle() {
+    if (t < titleText.length) {
+        document.getElementById("title").innerHTML += titleText.charAt(t);
+        t++;
+        setTimeout(writeTitle, 100);
+    } else {
+        setTimeout(writeBody, 500);
+    }
+}
+
+function writeBody() {
+    if (b < bodyText.length) {
+        document.getElementById("text").innerHTML += bodyText.charAt(b);
+        b++;
+        setTimeout(writeBody, 30);
+    }
+}
+
+writeTitle();
+
+function playMusic(){
+    const music = document.getElementById("music");
+    music.play();
+    document.getElementById("musicBtn").innerText = "🎶 Sonando";
+}
+
+/* FUEGOS */
+function createFirework() {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+
+    for (let i = 0; i < 30; i++) {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = x + "px";
+        fw.style.top = y + "px";
+        fw.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        fw.style.setProperty("--x", (Math.random()*200 - 100) + "px");
+        fw.style.setProperty("--y", (Math.random()*200 - 100) + "px");
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    }
+}
+setInterval(createFirework, 800);
+</script>
+
+</body>
+</html>
